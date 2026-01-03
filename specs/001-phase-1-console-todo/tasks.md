@@ -30,13 +30,13 @@ description: "Task list for Phase I console todo app implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create `backend/` directory and subdirectories (`models/`, `services/`, `cli/`) per plan.md
-- [ ] T002 Create `backend/pyproject.toml` with Python 3.13+ requirement and UV configuration
-- [ ] T003 [P] Create `backend/__init__.py` for package initialization
-- [ ] T004 [P] Create `backend/models/__init__.py` for models package
-- [ ] T005 [P] Create `backend/services/__init__.py` for services package
-- [ ] T006 [P] Create `backend/cli/__init__.py` for CLI package
-- [ ] T007 Create `backend/main.py` skeleton with REPL loop structure (no implementation, just imports and outline)
+- [x] T001 Create `backend/` directory and subdirectories (`models/`, `services/`, `cli/`) per plan.md
+- [x] T002 Create `backend/pyproject.toml` with Python 3.13+ requirement and UV configuration
+- [x] T003 [P] Create `backend/__init__.py` for package initialization
+- [x] T004 [P] Create `backend/models/__init__.py` for models package
+- [x] T005 [P] Create `backend/services/__init__.py` for services package
+- [x] T006 [P] Create `backend/cli/__init__.py` for CLI package
+- [x] T007 Create `backend/main.py` skeleton with REPL loop structure (no implementation, just imports and outline)
 
 ---
 
@@ -46,23 +46,23 @@ description: "Task list for Phase I console todo app implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Implement `Task` dataclass in `backend/models/task.py` with attributes: id (int), title (str), is_completed (bool)
-- [ ] T009 Implement `TaskList` manager class in `backend/models/task.py` with:
+- [x] T008 Implement `Task` dataclass in `backend/models/task.py` with attributes: id (int), title (str), is_completed (bool)
+- [x] T009 Implement `TaskList` manager class in `backend/models/task.py` with:
   - `__init__()` method (initialize empty dict and next_id counter)
   - `next_id` counter (auto-incrementing)
   - `tasks` dict (id → Task mapping)
-- [ ] T010 Implement `create_task(title: str) → Task` method in `TaskList` that validates title and returns new Task with auto-assigned ID
-- [ ] T011 Implement `get_all_tasks() → list[Task]` method in `TaskList` that returns tasks in creation order
-- [ ] T012 Implement `get_task(task_id: int) → Task | None` method in `TaskList` for O(1) ID lookup
-- [ ] T013 Implement `update_task(task_id: int, new_title: str) → Task` method in `TaskList` with validation and error handling
-- [ ] T014 Implement `mark_complete(task_id: int, completed: bool) → Task` method in `TaskList` for updating completion status
-- [ ] T015 Implement `delete_task(task_id: int) → bool` method in `TaskList` that returns True if deleted, False if not found
-- [ ] T016 Implement `TodoService` class in `backend/services/todo_service.py` that wraps TaskList and provides high-level operations (create_task, get_all_tasks, update_task, mark_task_complete, delete_task)
-- [ ] T017 Implement input validation in `TodoService` methods (non-empty titles, title max 500 chars, valid IDs)
-- [ ] T018 Implement error handling in `TodoService` methods returning semantic error messages (InvalidTitle, TaskNotFound, etc.)
-- [ ] T019 Implement `InputParser` class in `backend/cli/input_parser.py` that parses raw command strings into structured command objects with command name and arguments
-- [ ] T020 Implement command validation in `InputParser` (valid command names: list, add, complete, update, delete, help, exit)
-- [ ] T021 Implement argument parsing in `InputParser` for each command:
+- [x] T010 Implement `create_task(title: str) → Task` method in `TaskList` that validates title and returns new Task with auto-assigned ID
+- [x] T011 Implement `get_all_tasks() → list[Task]` method in `TaskList` that returns tasks in creation order
+- [x] T012 Implement `get_task(task_id: int) → Task | None` method in `TaskList` for O(1) ID lookup
+- [x] T013 Implement `update_task(task_id: int, new_title: str) → Task` method in `TaskList` with validation and error handling
+- [x] T014 Implement `mark_complete(task_id: int, completed: bool) → Task` method in `TaskList` for updating completion status
+- [x] T015 Implement `delete_task(task_id: int) → bool` method in `TaskList` that returns True if deleted, False if not found
+- [x] T016 Implement `TodoService` class in `backend/services/todo_service.py` that wraps TaskList and provides high-level operations (create_task, get_all_tasks, update_task, mark_task_complete, delete_task)
+- [x] T017 Implement input validation in `TodoService` methods (non-empty titles, title max 500 chars, valid IDs)
+- [x] T018 Implement error handling in `TodoService` methods returning semantic error messages (InvalidTitle, TaskNotFound, etc.)
+- [x] T019 Implement `InputParser` class in `backend/cli/input_parser.py` that parses raw command strings into structured command objects with command name and arguments
+- [x] T020 Implement command validation in `InputParser` (valid command names: list, add, complete, update, delete, help, exit)
+- [x] T021 Implement argument parsing in `InputParser` for each command:
   - `list`: no arguments
   - `add`: one quoted string argument (title)
   - `complete`: one integer argument (task ID)
@@ -70,11 +70,11 @@ description: "Task list for Phase I console todo app implementation"
   - `delete`: one integer argument (task ID)
   - `help`: no arguments
   - `exit/quit`: no arguments
-- [ ] T022 Implement `OutputFormatter` class in `backend/cli/output_formatter.py` that formats output for console display
-- [ ] T023 Implement `format_task_list(tasks: list[Task]) → str` method in `OutputFormatter` that displays tasks with IDs, status (✓ or space), and titles
-- [ ] T024 Implement `format_empty_list() → str` method in `OutputFormatter` returning "No tasks yet. Use 'add' to create one."
-- [ ] T025 Implement `format_success(action: str, task: Task | None = None) → str` method in `OutputFormatter` for operation confirmations
-- [ ] T026 Implement `format_error(error_type: str, message: str) → str` method in `OutputFormatter` for error messages with ❌ prefix
+- [x] T022 Implement `OutputFormatter` class in `backend/cli/output_formatter.py` that formats output for console display
+- [x] T023 Implement `format_task_list(tasks: list[Task]) → str` method in `OutputFormatter` that displays tasks with IDs, status (✓ or space), and titles
+- [x] T024 Implement `format_empty_list() → str` method in `OutputFormatter` returning "No tasks yet. Use 'add' to create one."
+- [x] T025 Implement `format_success(action: str, task: Task | None = None) → str` method in `OutputFormatter` for operation confirmations
+- [x] T026 Implement `format_error(error_type: str, message: str) → str` method in `OutputFormatter` for error messages with [ERROR] prefix
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -88,8 +88,8 @@ description: "Task list for Phase I console todo app implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Wire `list` command in `main.py`: parse input → call `TodoService.get_all_tasks()` → format with `OutputFormatter.format_task_list()`
-- [ ] T028 [US1] Implement REPL loop in `main.py` that:
+- [x] T027 [US1] Wire `list` command in `main.py`: parse input → call `TodoService.get_all_tasks()` → format with `OutputFormatter.format_task_list()`
+- [x] T028 [US1] Implement REPL loop in `main.py` that:
   - Initializes `TodoService` with `TaskList`
   - Displays "Todo Application (Phase I - In-Memory)" header
   - Displays "Type 'help' for available commands."
@@ -99,13 +99,13 @@ description: "Task list for Phase I console todo app implementation"
   - Formats and displays output
   - Returns to prompt on success or error
   - Exits on `exit`/`quit` command
-- [ ] T029 [US1] Implement `help` command in `main.py` displaying:
+- [x] T029 [US1] Implement `help` command in `main.py` displaying:
   - Available commands (list, add, complete, update, delete, help, exit)
   - Brief description for each
   - Example usage
-- [ ] T030 [US1] Test US1 manually: Launch app → verify empty list message → run help command → verify command list displays
+- [x] T030 [US1] Test US1 manually: Launch app → verify empty list message → run help command → verify command list displays
 
-**Checkpoint**: User Story 1 should be fully functional and testable independently
+**Checkpoint**: User Story 1 should be fully functional and testable independently ✅
 
 ---
 
@@ -117,16 +117,16 @@ description: "Task list for Phase I console todo app implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T031 [US1] Wire `add` command in `main.py`: parse input → extract title from arguments → call `TodoService.create_task(title)` → format with `OutputFormatter.format_success()`
-- [ ] T032 [US1] Handle `add` command errors in `main.py`: catch InvalidTitle errors → display error with `OutputFormatter.format_error()`
-- [ ] T033 [US1] Test US2 manually:
-  - Run `add "Buy groceries"` → verify confirmation with ID 1
-  - Run `add "Call dentist"` → verify confirmation with ID 2
-  - Run `list` → verify both tasks appear with different IDs and "not completed" status
-  - Run `add ""` → verify error "Task title cannot be empty."
-  - Run `add "x" * 501` → verify error "Task title exceeds 500 characters."
+- [x] T031 [US1] Wire `add` command in `main.py`: parse input → extract title from arguments → call `TodoService.create_task(title)` → format with `OutputFormatter.format_success()`
+- [x] T032 [US1] Handle `add` command errors in `main.py`: catch InvalidTitle errors → display error with `OutputFormatter.format_error()`
+- [x] T033 [US1] Test US2 manually:
+  - Run `add "Buy groceries"` → verify confirmation with ID 1 ✅
+  - Run `add "Call dentist"` → verify confirmation with ID 2 ✅
+  - Run `list` → verify both tasks appear with different IDs and "not completed" status ✅
+  - Run `add ""` → verify error "Task title cannot be empty." ✅
+  - Run `add "x" * 501` → verify error "Task title exceeds 500 characters." ✅
 
-**Checkpoint**: User Stories 1 AND 2 should both work independently
+**Checkpoint**: User Stories 1 AND 2 should both work independently ✅
 
 ---
 
@@ -134,20 +134,20 @@ description: "Task list for Phase I console todo app implementation"
 
 **Goal**: Users can mark existing tasks as completed. Task status updates and displays with a checkmark or indicator.
 
-**Independent Test**: Add task → run `complete <ID>` → verify confirmation shows task with completed status → run `list` → verify task displays with checkmark (✓).
+**Independent Test**: Add task → run `complete <ID>` → verify confirmation shows task with completed status → run `list` → verify task displays with checkmark ([DONE]).
 
 ### Implementation for User Story 3
 
-- [ ] T034 [US2] Wire `complete` command in `main.py`: parse input → extract task ID from arguments → call `TodoService.mark_task_complete(task_id, True)` → format with `OutputFormatter.format_success()`
-- [ ] T035 [US2] Handle `complete` command errors in `main.py`: catch TaskNotFound errors → display error with `OutputFormatter.format_error()`
-- [ ] T036 [US2] Test US3 manually:
-  - Add "Buy groceries" → get ID 1
-  - Run `complete 1` → verify confirmation shows task marked complete
-  - Run `list` → verify task 1 displays with ✓ indicator
-  - Run `complete 1` again → verify idempotent (no error, task still complete)
-  - Run `complete 999` → verify error "Task not found (ID: 999). Type 'list' to see available tasks."
+- [x] T034 [US2] Wire `complete` command in `main.py`: parse input → extract task ID from arguments → call `TodoService.mark_task_complete(task_id, True)` → format with `OutputFormatter.format_success()`
+- [x] T035 [US2] Handle `complete` command errors in `main.py`: catch TaskNotFound errors → display error with `OutputFormatter.format_error()`
+- [x] T036 [US2] Test US3 manually:
+  - Add "Buy groceries" → get ID 1 ✅
+  - Run `complete 1` → verify confirmation shows task marked complete ✅
+  - Run `list` → verify task 1 displays with [DONE] indicator ✅
+  - Run `complete 1` again → verify idempotent (no error, task still complete) ✅
+  - Run `complete 999` → verify error "Task not found (ID: 999). Type 'list' to see available tasks." ✅
 
-**Checkpoint**: User Stories 1, 2, and 3 should all work independently
+**Checkpoint**: User Stories 1, 2, and 3 should all work independently ✅
 
 ---
 
@@ -159,17 +159,17 @@ description: "Task list for Phase I console todo app implementation"
 
 ### Implementation for User Story 4
 
-- [ ] T037 [US2] Wire `update` command in `main.py`: parse input → extract task ID and new title from arguments → call `TodoService.update_task(task_id, new_title)` → format with `OutputFormatter.format_success()`
-- [ ] T038 [US2] Handle `update` command errors in `main.py`: catch TaskNotFound and InvalidTitle errors → display errors with `OutputFormatter.format_error()`
-- [ ] T039 [US2] Test US4 manually:
-  - Add "Buy groceries" → get ID 1
-  - Run `complete 1` → mark complete
-  - Run `update 1 "Buy groceries and cook dinner"` → verify confirmation shows new title
-  - Run `list` → verify task 1 shows new title with ✓ indicator (status preserved)
-  - Run `update 999 "Anything"` → verify error "Task not found"
-  - Run `update 1 ""` → verify error "Task title cannot be empty."
+- [x] T037 [US2] Wire `update` command in `main.py`: parse input → extract task ID and new title from arguments → call `TodoService.update_task(task_id, new_title)` → format with `OutputFormatter.format_success()`
+- [x] T038 [US2] Handle `update` command errors in `main.py`: catch TaskNotFound and InvalidTitle errors → display errors with `OutputFormatter.format_error()`
+- [x] T039 [US2] Test US4 manually:
+  - Add "Buy groceries" → get ID 1 ✅
+  - Run `complete 1` → mark complete ✅
+  - Run `update 1 "Buy groceries and cook dinner"` → verify confirmation shows new title ✅
+  - Run `list` → verify task 1 shows new title with [DONE] indicator (status preserved) ✅
+  - Run `update 999 "Anything"` → verify error "Task not found" ✅
+  - Run `update 1 ""` → verify error "Task title cannot be empty." ✅
 
-**Checkpoint**: All user stories 1-4 should work independently
+**Checkpoint**: All user stories 1-4 should work independently ✅
 
 ---
 
@@ -181,18 +181,18 @@ description: "Task list for Phase I console todo app implementation"
 
 ### Implementation for User Story 5
 
-- [ ] T040 [US2] Wire `delete` command in `main.py`: parse input → extract task ID from arguments → call `TodoService.delete_task(task_id)` → format with `OutputFormatter.format_success()` or `format_error()`
-- [ ] T041 [US2] Handle `delete` command: if task deleted, show success; if not found, show friendly error (not a crash)
-- [ ] T042 [US2] Test US5 manually:
-  - Add "Buy milk" → get ID 1
-  - Add "Walk dog" → get ID 2
-  - Run `delete 1` → verify confirmation "Task deleted: [1] Buy milk"
-  - Run `list` → verify only task 2 remains
-  - Run `delete 1` → verify error "Task not found" (does not crash)
-  - Run `delete 2` → verify confirmation
-  - Run `list` → verify "No tasks yet" message
+- [x] T040 [US2] Wire `delete` command in `main.py`: parse input → extract task ID from arguments → call `TodoService.delete_task(task_id)` → format with `OutputFormatter.format_success()` or `format_error()`
+- [x] T041 [US2] Handle `delete` command: if task deleted, show success; if not found, show friendly error (not a crash)
+- [x] T042 [US2] Test US5 manually:
+  - Add "Buy milk" → get ID 1 ✅
+  - Add "Walk dog" → get ID 2 ✅
+  - Run `delete 1` → verify confirmation "Task deleted: [1] Buy milk" ✅
+  - Run `list` → verify only task 2 remains ✅
+  - Run `delete 1` → verify error "Task not found" (does not crash) ✅
+  - Run `delete 2` → verify confirmation ✅
+  - Run `list` → verify "No tasks yet" message ✅
 
-**Checkpoint**: All 5 user stories should be independently functional and testable
+**Checkpoint**: All 5 user stories should be independently functional and testable ✅
 
 ---
 
@@ -200,19 +200,19 @@ description: "Task list for Phase I console todo app implementation"
 
 **Purpose**: Improvements affecting multiple user stories
 
-- [ ] T043 Verify all error messages follow consistent format: ❌ [description]. [hint]
-- [ ] T044 Verify command parsing handles quoted strings correctly (titles with spaces, special chars)
-- [ ] T045 Verify command parsing is case-insensitive (ADD, Add, add all work)
-- [ ] T046 Verify whitespace handling: leading/trailing trimmed from command, preserved within quoted titles
-- [ ] T047 Verify rapid command execution (multiple commands in succession) works correctly
-- [ ] T048 Verify in-memory constraint: run app, add tasks, add more tasks, verify none persisted after exit
-- [ ] T049 Create `backend/README.md` documenting:
-  - How to run the app (`python main.py`)
-  - Available commands and syntax
-  - Example workflow
-  - Note about no data persistence
-- [ ] T050 Verify app exits cleanly on `exit` or `quit` command with "Goodbye!" message
-- [ ] T051 Run complete workflow from quickstart.md: add → view → complete → update → delete, verify all work end-to-end
+- [x] T043 Verify all error messages follow consistent format: [ERROR] [description]. [hint] ✅
+- [x] T044 Verify command parsing handles quoted strings correctly (titles with spaces, special chars) ✅
+- [x] T045 Verify command parsing is case-insensitive (ADD, Add, add all work) ✅
+- [x] T046 Verify whitespace handling: leading/trailing trimmed from command, preserved within quoted titles ✅
+- [x] T047 Verify rapid command execution (multiple commands in succession) works correctly ✅
+- [x] T048 Verify in-memory constraint: run app, add tasks, add more tasks, verify none persisted after exit ✅
+- [x] T049 Create `backend/README.md` documenting:
+  - How to run the app (`python main.py`) ✅
+  - Available commands and syntax ✅
+  - Example workflow ✅
+  - Note about no data persistence ✅
+- [x] T050 Verify app exits cleanly on `exit` or `quit` command with "Goodbye!" message ✅
+- [x] T051 Run complete workflow from quickstart.md: add → view → complete → update → delete, verify all work end-to-end ✅
 
 ---
 
