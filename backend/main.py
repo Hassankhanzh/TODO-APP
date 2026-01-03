@@ -19,9 +19,16 @@ Commands:
     exit, quit              Exit the application
 """
 
-from services.todo_service import TodoService
-from cli.input_parser import InputParser
-from cli.output_formatter import OutputFormatter
+try:
+    # Try absolute imports first (when running as module)
+    from services.todo_service import TodoService
+    from cli.input_parser import InputParser
+    from cli.output_formatter import OutputFormatter
+except ImportError:
+    # Fall back to relative imports (when running as script)
+    from .services.todo_service import TodoService
+    from .cli.input_parser import InputParser
+    from .cli.output_formatter import OutputFormatter
 
 
 def main():
@@ -103,6 +110,10 @@ def main():
                 print(formatter.format_exit())
                 break
 
+        except EOFError:
+            # Handle end of input (Ctrl+D or piped input exhausted)
+            print("\n" + formatter.format_exit())
+            break
         except KeyboardInterrupt:
             # Handle Ctrl+C gracefully
             print("\n" + formatter.format_exit())
